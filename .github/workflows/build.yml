@@ -1,0 +1,57 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: restore
+        run: dotnet restore src/AutocadPatch.csproj
+
+      - name: build
+        run: dotnet build src/AutocadPatch.csproj -c Release --no-restore
+
+      - name: smoke test keygen
+        run: |
+          $exe = Get-ChildItem -Recurse -Filter acad-patch.exe | Select-Object -First 1
+          if (-not $exe) { throw 'no binary produced' }
+          $key = & $exe.FullName keygen ci-seed
+          Write-Host "derived $key"
+
+      - name: upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: acad-patch-win-x64
+          path: |
+            **/acad-patch.exe
+            config/*.json
+          retention-days: 14
+          if-no-files-found: warn
+
+  lint-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: validate json
+        run: |
+          for f in config/*.json; do
+            python3 -m json.tool "$f" > /dev/null || exit 1
+          done
+          echo "manifests parse"

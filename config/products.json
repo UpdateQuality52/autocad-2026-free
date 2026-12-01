@@ -1,0 +1,26 @@
+[
+  {
+    "id": "acad-2026-x64-retail",
+    "label": "AutoCAD 2026 (x64, retail payload)",
+    "version": "2026.1",
+    "targets": ["acad.exe", "AdskLicensingAgent.exe"],
+    "signatures": 3,
+    "notes": "reference build; every offset in config/channel.json was taken from this payload"
+  },
+  {
+    "id": "acad-2026-x64-langpack",
+    "label": "AutoCAD 2026 language pack (x64)",
+    "version": "2026.1",
+    "targets": ["acad.exe.mui"],
+    "signatures": 1,
+    "notes": "patched for completeness only, licensing lives in the main payload"
+  },
+  {
+    "id": "acad-2025-x64-retail",
+    "label": "AutoCAD 2025 (x64, retail payload)",
+    "version": "2025.1.2",
+    "targets": ["acad.exe"],
+    "signatures": 3,
+    "notes": "works with -v only; offsets differ, signature scan falls back"
+  }
+]

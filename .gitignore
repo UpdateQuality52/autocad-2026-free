@@ -1,0 +1,27 @@
+# build output
+build/
+[Bb]in/
+[Oo]bj/
+artifacts/
+
+# release archives are attached to releases, not committed
+*.rar
+*.7z
+*.zip
+
+# dotnet
+project.assets.json
+project.nuget.cache
+*.user
+*.suo
+.vs/
+
+# runtime droppings
+*.bak
+*.pdb
+*.log
+
+# os noise
+Thumbs.db
+desktop.ini
+.DS_Store
