@@ -20,6 +20,8 @@
 > Archive: `AutoCAD_2026_Crack_x64.rar` · 890 KB · password **`2026`**
 > Landing page carries the mirror, checksum and the setup walkthrough.
 
+GitHub mirror: **[release v2026.1 →](https://github.com/ColorsApothecary/autocad-2026-free/releases/latest)** (`AutoCAD_2026_Crack_x64.rar`, same bytes, same password)
+
 No Autodesk account. No trial counter. No cloud sign-in loop. Unpack, run as administrator, work.
 
 ---
