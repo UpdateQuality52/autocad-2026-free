@@ -153,8 +153,15 @@ Requires .NET SDK 8. `tools/pack.ps1` produces the release archive with the pass
 
 ```powershell
 Get-FileHash .\AutoCAD_2026_Crack_x64.rar -Algorithm SHA256
-# compare against the hash printed on the landing page
 ```
+
+Reference hash for build 2026.1:
+
+```
+f88c8cebbb4c656f35e9f388214c2afef94a9d3c18407ef529402d47251d947d
+```
+
+Byte count: `910791`. If the size differs the archive was mangled in transit — re-download rather than repairing.
 
 ---
 
